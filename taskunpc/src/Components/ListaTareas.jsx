@@ -1,11 +1,10 @@
-import { tareasIniciales } from "../Data/tareas";
 import TareaCard from "./TareaCard";
 
-function ListaTareas() {
+function ListaTareas({ tareas }) {
   return (
     <div>
-      {tareasIniciales.map((tarea) => (
-        <TareaCard key={tarea.id} {...tarea} />
+      {tareas.map((t) => (
+        <TareaCard key={t.id} {...t} />
       ))}
     </div>
   );

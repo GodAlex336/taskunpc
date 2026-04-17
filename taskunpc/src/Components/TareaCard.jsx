@@ -1,18 +1,29 @@
-function TareaCard({ titulo, materia, fecha, completada }) {
+import { useTareas } from "../context/useTareas";
+import { Link } from "react-router-dom";
+
+function TareaCard({ id, titulo, materia, fecha, completada }) {
+  const { toggleTarea } = useTareas();
+
   return (
     <div
-      style={{ border: "1px solid #ccc", padding: "10px", margin: "10px 0" }}
+      style={{
+        opacity: completada ? 0.5 : 1,
+        textDecoration: completada ? "line-through" : "none",
+        border: "1px solid #ccc",
+        margin: "10px",
+        padding: "10px",
+      }}
     >
       <h3>{titulo}</h3>
-      <p>
-        <strong>Materia:</strong> {materia}
-      </p>
-      <p>
-        <strong>Fecha:</strong> {fecha}
-      </p>
-      <p>
-        <strong>Estado:</strong> {completada ? "✅ Completada" : "⏳ Pendiente"}
-      </p>
+      <p>{materia}</p>
+      <p>{fecha}</p>
+
+      <button onClick={() => toggleTarea(id)}>
+        {completada ? "Desmarcar" : "Completar"}
+      </button>
+
+      <br />
+      <Link to={`/tarea/${id}`}>Ver detalle</Link>
     </div>
   );
 }
