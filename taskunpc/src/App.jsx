@@ -1,8 +1,16 @@
+import Header from "./Components/Header";
+import ListaTareas from "./Components/ListaTareas";
+import { tareasIniciales } from "./Data/tareas";
+
 function App() {
+  const pendientes = tareasIniciales.filter(
+    (tarea) => !tarea.completada,
+  ).length;
+
   return (
     <div>
-      <h1>TaskUPC — Mi Gestor Académico</h1>
-      <p>Bienvenido a tu gestor de tareas académicas</p>
+      <Header pendientes={pendientes} />
+      <ListaTareas />
     </div>
   );
 }
